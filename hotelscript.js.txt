@@ -1,0 +1,133 @@
+const form = document.getElementById("bookingForm");
+
+// Colour theme changing
+const themes = {
+    purple: ["#7856d8", "#a78bfa", "#f5f0ff", "#30204f"],
+    blue: ["#1686d9", "#65b8f5", "#eaf6ff", "#123b5c"],
+    pink: ["#ed65a0", "#ff9ec5", "#fff0f6", "#702344"],
+    green: ["#239b75", "#68cba6", "#eafff5", "#164d3b"],
+    orange: ["#ed9236", "#ffc16d", "#fff5e8", "#70451b"]
+};
+
+document.querySelectorAll(".theme").forEach(button => {
+    button.addEventListener("click", function() {
+        const selected = themes[this.dataset.theme];
+
+        document.documentElement.style.setProperty("--primary", selected[0]);
+        document.documentElement.style.setProperty("--secondary", selected[1]);
+        document.documentElement.style.setProperty("--light", selected[2]);
+        document.documentElement.style.setProperty("--dark", selected[3]);
+    });
+});
+
+// Set minimum date
+const today = new Date();
+const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+const checkin = document.getElementById("checkin");
+const checkout = document.getElementById("checkout");
+
+checkin.min = todayString;
+checkout.min = todayString;
+
+// Update checkout date
+checkin.addEventListener("change", function() {
+    checkout.min = this.value;
+    checkout.value = "";
+    calculateTotal();
+});
+
+// Calculate booking price
+function calculateTotal() {
+
+    let nights = 0;
+
+    if (checkin.value && checkout.value) {
+
+        const start = new Date(checkin.value + "T00:00:00");
+        const end = new Date(checkout.value + "T00:00:00");
+
+        nights = Math.round((end - start) / 86400000);
+
+        if (nights < 0) nights = 0;
+    }
+
+    const selectedRoom = document.querySelector(
+        'input[name="room"]:checked'
+    );
+
+    const roomPrice = selectedRoom ?
+        Number(selectedRoom.value) : 0;
+
+    let extraPrice = 0;
+
+    document.querySelectorAll(".service:checked").forEach(service => {
+        extraPrice += Number(service.value);
+    });
+
+    const roomCost = roomPrice * nights;
+    const extraCost = extraPrice * nights;
+    const total = roomCost + extraCost;
+
+    document.getElementById("nights").textContent = nights;
+    document.getElementById("roomCost").textContent = roomCost;
+    document.getElementById("extraCost").textContent = extraCost;
+    document.getElementById("total").textContent = total;
+}
+
+// Listen for changes
+form.addEventListener("input", calculateTotal);
+form.addEventListener("change", calculateTotal);
+
+// Booking submission
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!checkout.value || checkout.value <= checkin.value) {
+        alert("Please select a valid check-out date.");
+        return;
+    }
+
+    const room = document.querySelector(
+        'input[name="room"]:checked'
+    );
+
+    if (!room) {
+        alert("Please select a room.");
+        return;
+    }
+
+    const total = document.getElementById("total").textContent;
+
+    const result = document.getElementById("result");
+
+    result.className = "result success";
+
+    result.textContent =
+        "🎉 Congratulations! Your booking request was submitted! " +
+        "Guest: " + document.getElementById("name").value +
+        " | Total Amount: ₹" + total;
+
+    result.scrollIntoView({ behavior: "smooth" });
+});
+
+// Clear form
+form.addEventListener("reset", function() {
+
+    setTimeout(() => {
+        document.getElementById("result").textContent = "";
+        document.getElementById("result").className = "result";
+
+        checkout.min = checkin.value || todayString;
+
+        calculateTotal();
+    }, 0);
+
+});
+
+calculateTotal();

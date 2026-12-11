@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Hotel Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="hero">
+        <h1>🏨 Dream Stay Hotel</h1>
+        <p>Relax • Refresh • Enjoy Your Stay</p>
+        <span class="tag">Welcome to Luxury</span>
+    </header>
+
+    <div class="theme-box">
+        <p>🎨 Choose Your Favourite Colour Theme</p>
+        <button type="button" class="theme purple" data-theme="purple"></button>
+        <button type="button" class="theme blue" data-theme="blue"></button>
+        <button type="button" class="theme pink" data-theme="pink"></button>
+        <button type="button" class="theme green" data-theme="green"></button>
+        <button type="button" class="theme orange" data-theme="orange"></button>
+    </div>
+
+    <form id="bookingForm">
+
+        <section class="section">
+            <h2>👤 Guest Information</h2>
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="10 digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+        </section>
+
+        <section class="section">
+            <h2>📅 Booking Details</h2>
+
+            <div class="two-column">
+                <div>
+                    <label>Check-in Date</label>
+                    <input type="date" id="checkin" required>
+                </div>
+
+                <div>
+                    <label>Check-out Date</label>
+                    <input type="date" id="checkout" required>
+                </div>
+            </div>
+
+            <label>Number of Guests</label>
+            <select id="guests" required>
+                <option value="">Select guests</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+        </section>
+
+        <section class="section">
+            <h2>🛏️ Select Your Room</h2>
+
+            <div class="room-options">
+
+                <label class="room-card">
+                    <input type="radio" name="room" value="1500">
+                    <span class="room-icon">🛏️</span>
+                    <strong>Single Room</strong>
+                    <span>₹1,500 / night</span>
+                </label>
+
+                <label class="room-card">
+                    <input type="radio" name="room" value="2500">
+                    <span class="room-icon">🏡</span>
+                    <strong>Double Room</strong>
+                    <span>₹2,500 / night</span>
+                </label>
+
+                <label class="room-card">
+                    <input type="radio" name="room" value="4000">
+                    <span class="room-icon">✨</span>
+                    <strong>Deluxe Room</strong>
+                    <span>₹4,000 / night</span>
+                </label>
+
+                <label class="room-card">
+                    <input type="radio" name="room" value="6000">
+                    <span class="room-icon">👑</span>
+                    <strong>Luxury Suite</strong>
+                    <span>₹6,000 / night</span>
+                </label>
+
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🎁 Extra Services</h2>
+
+            <div class="service-options">
+                <label>
+                    <input type="checkbox" class="service" value="500">
+                    🍳 Breakfast – ₹500/night
+                </label>
+
+                <label>
+                    <input type="checkbox" class="service" value="200">
+                    📶 Wi-Fi – ₹200/night
+                </label>
+
+                <label>
+                    <input type="checkbox" class="service" value="800">
+                    🚕 Airport Pickup – ₹800/night
+                </label>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>💳 Payment Details</h2>
+
+            <label>Payment Method</label>
+            <select id="payment" required>
+                <option value="">Choose payment method</option>
+                <option>UPI</option>
+                <option>Credit Card</option>
+                <option>Debit Card</option>
+                <option>Pay at Hotel</option>
+            </select>
+
+            <label>Special Requests</label>
+            <textarea id="requests"
+                      placeholder="Tell us your requirements..."></textarea>
+        </section>
+
+        <section class="summary">
+            <h2>🧾 Booking Summary</h2>
+
+            <p>Number of Nights: <strong id="nights">0</strong></p>
+            <p>Room Price: ₹<strong id="roomCost">0</strong></p>
+            <p>Extra Services: ₹<strong id="extraCost">0</strong></p>
+
+            <div class="grand-total">
+                Total Amount
+                <h1>₹<span id="total">0</span></h1>
+            </div>
+        </section>
+
+        <div class="buttons">
+            <button type="submit" class="book-btn">
+                ✨ Book My Stay
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Clear Form
+            </button>
+        </div>
+
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <footer>
+        <p>❤️ Thank you for choosing Dream Stay Hotel</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
